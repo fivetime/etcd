@@ -3,12 +3,27 @@ Previous change logs can be found at [CHANGELOG-3.6](https://github.com/etcd-io/
 
 ---
 
-## v3.7.5 (TBC)
+## v3.7.6 (TBC)
+
+### etcd server
+
+- Document [in the `--bootstrap-defrag-threshold-megabytes` help text that the space it reclaims may be lost if the member later resumes from a snapshot sent by the leader](https://github.com/etcd-io/etcd/pull/23160)
+- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23150)
+
+---
+
+## v3.7.5 (2026-12-15)
 
 ### etcd server
 
 - Fix [RBAC authorization bypass where a non-nil, zero-length range_end was treated as an open-ended range despite only being authorized for a single key](https://github.com/etcd-io/etcd/pull/23024)
 - [Reduce lease keepalive delays by skipping the read-index wait when Raft detects a loss of leadership](https://github.com/etcd-io/etcd/pull/23099).
+- [Sync database directory after defrag rename](https://github.com/etcd-io/etcd/pull/23098).
+
+### package `client/pkg/v3`
+
+- Fix [peer read and write timeouts not being applied to rafthttp connections](https://github.com/etcd-io/etcd/pull/23079)
+- Fix [handle hosts without ports or with schemes in SelfCert](https://github.com/etcd-io/etcd/pull/23012).
 
 ### Dependencies
 
@@ -16,6 +31,11 @@ Previous change logs can be found at [CHANGELOG-3.6](https://github.com/etcd-io/
 - Bump the OpenTelemetry Go API and SDK from `v1.45.0` to `v1.47.0` to address [CVE-2026-128085](https://pkg.go.dev/vuln/GO-2026-6974) and [CVE-2026-128086](https://pkg.go.dev/vuln/GO-2026-6975) ([#22935](https://github.com/etcd-io/etcd/pull/22935)).
 - [Bump bbolt to v1.5.1](https://github.com/etcd-io/etcd/pull/23064).
 - Compile binaries using [go 1.26.12](https://github.com/etcd-io/etcd/pull/23075).
+- [Bump golang.org/x/net from v0.62.0 to v0.64.0 to address CVE-2026-97044, CVE-2026-97047](https://github.com/etcd-io/etcd/pull/23114).
+
+### tools/etcd-dump-logs
+
+- [Fix `nil` pointer dereference in `-raw` mode](https://github.com/etcd-io/etcd/pull/23051).
 
 ---
 

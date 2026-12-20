@@ -3,12 +3,27 @@ Previous change logs can be found at [CHANGELOG-3.5](https://github.com/etcd-io/
 
 ---
 
-## v3.6.18 (TBC)
+## v3.6.19 (TBC)
+
+### etcd server
+
+- Document [in the `--bootstrap-defrag-threshold-megabytes` help text that the space it reclaims may be lost if the member later resumes from a snapshot sent by the leader](https://github.com/etcd-io/etcd/pull/23161)
+- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23151)
+
+---
+
+## v3.6.18 (2026-12-15)
 
 ### etcd server
 
 - Fix [RBAC authorization bypass where a non-nil, zero-length range_end was treated as an open-ended range despite only being authorized for a single key](https://github.com/etcd-io/etcd/pull/22867)
 - [Reduce lease keepalive delays by skipping the read-index wait when Raft detects a loss of leadership](https://github.com/etcd-io/etcd/pull/23100).
+- [Sync database directory after defrag rename](https://github.com/etcd-io/etcd/pull/23097).
+
+### package `client/pkg/v3`
+
+- Fix [peer read and write timeouts not being applied to rafthttp connections](https://github.com/etcd-io/etcd/pull/23080)
+- Fix [handle hosts without ports or with schemes in SelfCert](https://github.com/etcd-io/etcd/pull/23015).
 
 ### Dependencies
 
@@ -16,6 +31,7 @@ Previous change logs can be found at [CHANGELOG-3.5](https://github.com/etcd-io/
 - Bump the OpenTelemetry Go API and SDK from `v1.45.0` to `v1.47.0` to address [CVE-2026-128085](https://pkg.go.dev/vuln/GO-2026-6974) and [CVE-2026-128086](https://pkg.go.dev/vuln/GO-2026-6975) ([#22934](https://github.com/etcd-io/etcd/pull/22934)).
 - [Bump bbolt to v1.4.4](https://github.com/etcd-io/etcd/pull/23054).
 - Compile binaries using [go 1.26.12](https://github.com/etcd-io/etcd/pull/23076).
+- [Bump golang.org/x/net from v0.62.0 to v0.64.0 to address CVE-2026-97044, CVE-2026-97047](https://github.com/etcd-io/etcd/pull/23113).
 
 ---
 

@@ -3,16 +3,31 @@ Previous change logs can be found at [CHANGELOG-3.4](https://github.com/etcd-io/
 
 ---
 
-## v3.5.37 (TBC)
+## v3.5.38 (TBC)
+
+### etcd server
+
+- Document [in the `--experimental-bootstrap-defrag-threshold-megabytes` help text that the space it reclaims may be lost if the member later resumes from a snapshot sent by the leader](https://github.com/etcd-io/etcd/pull/23140)
+- Fix [authentication bypass where the gRPC gateway used its own client certificate's common name as the caller's identity when a request had no `Accept` header](https://github.com/etcd-io/etcd/pull/23152)
+
+---
+
+## v3.5.37 (2026-12-15)
 
 ### etcd server
 
 - Fix [RBAC authorization bypass where a non-nil, zero-length range_end was treated as an open-ended range despite only being authorized for a single key](https://github.com/etcd-io/etcd/pull/23026)
 - [Reduce lease keepalive delays by skipping the read-index wait when Raft detects a loss of leadership](https://github.com/etcd-io/etcd/pull/23101).
+- [Sync database directory after defrag rename](https://github.com/etcd-io/etcd/pull/23096).
+
+### package `client/pkg/v3`
+
+- Fix [peer read and write timeouts not being applied to rafthttp connections](https://github.com/etcd-io/etcd/pull/23081)
+- Fix [handle hosts without ports or with schemes in SelfCert](https://github.com/etcd-io/etcd/pull/23022).
 
 ### Dependencies
 
-- [Bump golang.org/x/net from v0.61.0 to v0.62.0 to address CVE-2026-78661, CVE-2026-97045](https://github.com/etcd-io/etcd/pull/22858).
+- [Bump golang.org/x/net from v0.61.0 to v0.64.0 to address CVE-2026-78661, CVE-2026-97045](https://github.com/etcd-io/etcd/pull/22858) and [CVE-2026-97044, CVE-2026-97047](https://github.com/etcd-io/etcd/pull/23111).
 - Bump `github.com/gorilla/websocket` from `v1.5.3` to `v1.5.4-0.20240701034025-d67f41855da4` to address [GO-2026-6278](https://pkg.go.dev/vuln/GO-2026-6278) ([#22933](https://github.com/etcd-io/etcd/pull/22933)).
 - Bump the OpenTelemetry Go API and SDK from `v1.45.0` to `v1.47.0` to address [CVE-2026-128085](https://pkg.go.dev/vuln/GO-2026-6974) and [CVE-2026-128086](https://pkg.go.dev/vuln/GO-2026-6975) ([#22933](https://github.com/etcd-io/etcd/pull/22933)).
 - [Bump bbolt to v1.3.13](https://github.com/etcd-io/etcd/pull/23055).
